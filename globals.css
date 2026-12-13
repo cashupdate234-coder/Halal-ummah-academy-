@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 160 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 10%;
+    --primary: 160 45% 22%;
+    --primary-foreground: 45 60% 95%;
+    --secondary: 160 20% 92%;
+    --secondary-foreground: 160 30% 15%;
+    --muted: 42 25% 93%;
+    --muted-foreground: 160 12% 38%;
+    --accent: 42 55% 92%;
+    --accent-foreground: 160 30% 15%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 25% 86%;
+    --input: 42 25% 86%;
+    --ring: 42 70% 45%;
+    --radius: 0.5rem;
+    --gold: 42 70% 45%;
+    --gold-light: 45 80% 60%;
+    --royal: 160 50% 18%;
+    --royal-deep: 160 55% 12%;
+  }
+
+  .dark {
+    --background: 160 40% 7%;
+    --foreground: 42 30% 92%;
+    --card: 160 35% 10%;
+    --card-foreground: 42 30% 92%;
+    --popover: 160 35% 10%;
+    --popover-foreground: 42 30% 92%;
+    --primary: 42 70% 50%;
+    --primary-foreground: 160 55% 10%;
+    --secondary: 160 30% 16%;
+    --secondary-foreground: 42 30% 90%;
+    --muted: 160 25% 14%;
+    --muted-foreground: 42 15% 65%;
+    --accent: 160 30% 18%;
+    --accent-foreground: 42 40% 90%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 25% 18%;
+    --input: 160 25% 18%;
+    --ring: 42 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+}
+
+@layer utilities {
+  .font-arabic {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+  }
+  .gold-text {
+    background: linear-gradient(135deg, hsl(45 75% 55%), hsl(38 65% 42%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .royal-gradient {
+    background: linear-gradient(160deg, hsl(160 50% 16%), hsl(160 55% 10%) 60%, hsl(155 45% 8%));
+  }
+  .gold-border {
+    border: 1px solid hsl(42 60% 55% / 0.4);
+  }
+  .pattern-geo {
+    background-image: radial-gradient(hsl(42 60% 55% / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
